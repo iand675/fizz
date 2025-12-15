@@ -13,9 +13,9 @@ import qualified Data.Text.IO as TIO
 import Options.Applicative
 import System.IO (stdout)
 
-import qualified Hex.Markdown as MD
-import Hex.Sequence (enableAltScreen, disableAltScreen, hideCursor, showCursor, clearScreen, cursorHome)
-import Hex.Terminal (isTTY)
+import qualified Fizz.Markdown as MD
+import Fizz.Sequence (enableAltScreen, disableAltScreen, hideCursor, showCursor, clearScreen, cursorHome)
+import Fizz.Terminal (isTTY)
 
 -- | Command line options
 data Options = Options

@@ -1,0 +1,1735 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           fizz
+version:        0.1.0.0
+synopsis:       Haskell port of the Charmbracelet terminal UI ecosystem
+description:    Fizz is a faithful Haskell port of the Charmbracelet terminal UI libraries:
+                .
+                * Bubble Tea (Elm Architecture TUI framework)
+                * Bubbles (reusable TUI components)
+                * Lipgloss (terminal styling DSL)
+                * Harmonica (animation primitives)
+                * Huh (interactive forms)
+                * Glamour (markdown rendering)
+                .
+                See the README on GitHub at <https://github.com/iand675/fizz#readme>
+category:       System, Terminal, TUI
+homepage:       https://github.com/iand675/fizz#readme
+bug-reports:    https://github.com/iand675/fizz/issues
+author:         Ian Duncan
+maintainer:     ian@iankduncan.com
+copyright:      2025 Ian Duncan
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/iand675/fizz
+
+library
+  exposed-modules:
+      Fizz.Sequence
+      Fizz.Terminal
+      Fizz.Input
+      Fizz.Tea
+      Fizz.Style
+      Fizz.Anim
+      Fizz.Bubbles
+      Fizz.Bubbles.Cursor
+      Fizz.Bubbles.FilePicker
+      Fizz.Bubbles.Help
+      Fizz.Bubbles.Key
+      Fizz.Bubbles.List
+      Fizz.Bubbles.Paginator
+      Fizz.Bubbles.Progress
+      Fizz.Bubbles.Spinner
+      Fizz.Bubbles.Stopwatch
+      Fizz.Bubbles.Table
+      Fizz.Bubbles.TextArea
+      Fizz.Bubbles.TextInput
+      Fizz.Bubbles.Timer
+      Fizz.Bubbles.Viewport
+      Fizz.Text.Rune
+      Fizz.Layout
+      Fizz.Regions
+      Fizz.Form
+      Fizz.Markdown
+      Fizz.Test
+      Fizz.Test.Driver
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      src
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-altscreen
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/altscreen
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-animation
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/animation
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-chat
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/chat
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-composable-views
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/composable-views
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-exec
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/exec
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-filebrowser
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/filebrowser
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-form
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/form
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-help
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/help
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-http
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/http
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , http-client
+    , http-client-tls
+    , http-types
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-layout
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/layout
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-list
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/list
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-markdown
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/markdown
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-mouse
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/mouse
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-package-manager
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/package-manager
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , random
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-pipe
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/pipe
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-progress
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/progress
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-realtime
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/realtime
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , random
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-regions
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/regions
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-result
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/result
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-sequence
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/sequence
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-spinner
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/spinner
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-split-editors
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/split-editors
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-stopwatch
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/stopwatch
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-styling
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/styling
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-suspend
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/suspend
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-table
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/table
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-tabs
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/tabs
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-tea
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/tea
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-textinput
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/textinput
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-timer
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/timer
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-todo
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/todo
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable example-viewport
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      examples/viewport
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+executable fizz-glow
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      app
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , optparse-applicative
+    , posix-pty
+    , process
+    , stm
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+test-suite fizz-integration
+  type: exitcode-stdio-1.0
+  main-is: Integration.hs
+  hs-source-dirs:
+      test
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , tasty
+    , tasty-hedgehog
+    , tasty-hunit
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+test-suite fizz-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  hs-source-dirs:
+      test
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , tasty
+    , tasty-hedgehog
+    , tasty-hunit
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010
+
+benchmark fizz-bench
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Paths_fizz
+  autogen-modules:
+      Paths_fizz
+  hs-source-dirs:
+      bench
+  default-extensions:
+      BangPatterns
+      DeriveFunctor
+      DeriveGeneric
+      DerivingStrategies
+      GeneralizedNewtypeDeriving
+      LambdaCase
+      OverloadedStrings
+      ScopedTypeVariables
+      TypeApplications
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -Wno-unused-do-bind -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      async
+    , base >=4.16 && <5
+    , bytestring >=0.11
+    , bytestring-strict-builder >=0.4
+    , cmark-gfm
+    , containers
+    , deepseq
+    , directory
+    , filepath
+    , fizz
+    , hedgehog
+    , mtl
+    , posix-pty
+    , process
+    , stm
+    , tasty-bench
+    , terminal-size
+    , terminfo
+    , text >=2.0
+    , time
+    , transformers
+    , unix
+    , vector
+    , wcwidth
+  default-language: Haskell2010

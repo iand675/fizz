@@ -10,12 +10,12 @@ import Test.Tasty.Bench
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 
-import Hex.Sequence
-import Hex.Style
-import Hex.Anim
-import qualified Hex.Bubbles.Spinner as Spinner
-import qualified Hex.Bubbles.Progress as Progress
-import qualified Hex.Markdown as MD
+import Fizz.Sequence
+import Fizz.Style
+import Fizz.Anim
+import qualified Fizz.Bubbles.Spinner as Spinner
+import qualified Fizz.Bubbles.Progress as Progress
+import qualified Fizz.Markdown as MD
 
 main :: IO ()
 main = defaultMain

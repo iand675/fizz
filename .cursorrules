@@ -1,0 +1,19 @@
+# Fizz Project Rules
+#
+# This file is a fallback for Cursor configurations that look for .cursorrules.
+# The primary configuration is in claude.md, with detailed guidelines in agent.md.
+#
+# TL;DR for this project:
+# - Faithful Haskell port of Charmbracelet Go libraries (bubbletea, lipgloss, bubbles, etc.)
+# - Every function needs @GoRef annotation linking to Go source
+# - Strict ByteStrings only (bytestring-strict-builder), no lazy/String/Text in hot paths  
+# - Make invalid states unrepresentable via types
+# - All public functions must be total
+# - Tests must reference original Go test file:line
+# - No threadDelay in tests
+# - No list comprehensions (use do blocks or higher-order functions)
+
+# See these files for full details:
+# - claude.md: AI assistant configuration and quick reference
+# - agent.md: Library goals, architecture, and development guidelines
+# - .specify/memory/constitution.md: Core project principles

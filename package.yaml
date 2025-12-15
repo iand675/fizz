@@ -1,6 +1,6 @@
-name:                hex
+name:                fizz
 version:             0.1.0.0
-github:              "iand675/hex"
+github:              "iand675/fizz"
 license:             BSD-3-Clause
 author:              "Ian Duncan"
 maintainer:          "ian@iankduncan.com"
@@ -14,7 +14,7 @@ synopsis:            Haskell port of the Charmbracelet terminal UI ecosystem
 category:            System, Terminal, TUI
 
 description: |
-  Hex is a faithful Haskell port of the Charmbracelet terminal UI libraries:
+  Fizz is a faithful Haskell port of the Charmbracelet terminal UI libraries:
   .
   * Bubble Tea (Elm Architecture TUI framework)
   * Bubbles (reusable TUI components)
@@ -23,7 +23,7 @@ description: |
   * Huh (interactive forms)
   * Glamour (markdown rendering)
   .
-  See the README on GitHub at <https://github.com/iand675/hex#readme>
+  See the README on GitHub at <https://github.com/iand675/fizz#readme>
 
 dependencies:
   # Core
@@ -36,6 +36,7 @@ dependencies:
   - transformers
   - vector
   - deepseq
+  - time
   
   # Terminal
   - unix
@@ -44,6 +45,22 @@ dependencies:
   # Concurrency
   - async
   - stm
+  
+  # External processes
+  - process
+  
+  # Unicode and terminal width
+  - wcwidth
+  - terminal-size
+  
+  # Markdown parsing
+  - cmark-gfm
+  
+  # Testing utilities
+  - directory
+  - filepath
+  - hedgehog
+  - posix-pty
 
 default-extensions:
   - BangPatterns
@@ -72,26 +89,43 @@ library:
   source-dirs: src
   exposed-modules:
     # Foundation
-    - Hex.Sequence
-    - Hex.Terminal
-    - Hex.Input
+    - Fizz.Sequence
+    - Fizz.Terminal
+    - Fizz.Input
     # Core Framework
-    - Hex.Tea
-    - Hex.Style
-    - Hex.Anim
+    - Fizz.Tea
+    - Fizz.Style
+    - Fizz.Anim
     # Components
-    - Hex.Bubbles
-    - Hex.Bubbles.Spinner
-    - Hex.Bubbles.TextInput
-    - Hex.Bubbles.Viewport
-    - Hex.Bubbles.Progress
-    - Hex.Bubbles.List
+    - Fizz.Bubbles
+    - Fizz.Bubbles.Cursor
+    - Fizz.Bubbles.FilePicker
+    - Fizz.Bubbles.Help
+    - Fizz.Bubbles.Key
+    - Fizz.Bubbles.List
+    - Fizz.Bubbles.Paginator
+    - Fizz.Bubbles.Progress
+    - Fizz.Bubbles.Spinner
+    - Fizz.Bubbles.Stopwatch
+    - Fizz.Bubbles.Table
+    - Fizz.Bubbles.TextArea
+    - Fizz.Bubbles.TextInput
+    - Fizz.Bubbles.Timer
+    - Fizz.Bubbles.Viewport
+    # Utilities
+    - Fizz.Text.Rune
+    # Concurrent output & layout
+    - Fizz.Layout
+    - Fizz.Regions
     # High-level
-    - Hex.Form
-    - Hex.Markdown
+    - Fizz.Form
+    - Fizz.Markdown
+    # Testing utilities
+    - Fizz.Test
+    - Fizz.Test.Driver
 
 executables:
-  hex-glow:
+  fizz-glow:
     main:                Main.hs
     source-dirs:         app
     ghc-options:
@@ -99,26 +133,369 @@ executables:
       - -rtsopts
       - -with-rtsopts=-N
     dependencies:
-      - hex
+      - fizz
       - optparse-applicative
-
-tests:
-  hex-test:
-    main:                Spec.hs
-    source-dirs:         test
+  
+  example-tea:
+    main:                Main.hs
+    source-dirs:         examples/tea
     ghc-options:
       - -threaded
       - -rtsopts
       - -with-rtsopts=-N
     dependencies:
-      - hex
+      - fizz
+  
+  example-spinner:
+    main:                Main.hs
+    source-dirs:         examples/spinner
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-textinput:
+    main:                Main.hs
+    source-dirs:         examples/textinput
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-list:
+    main:                Main.hs
+    source-dirs:         examples/list
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-table:
+    main:                Main.hs
+    source-dirs:         examples/table
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-progress:
+    main:                Main.hs
+    source-dirs:         examples/progress
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-viewport:
+    main:                Main.hs
+    source-dirs:         examples/viewport
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-styling:
+    main:                Main.hs
+    source-dirs:         examples/styling
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-layout:
+    main:                Main.hs
+    source-dirs:         examples/layout
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-form:
+    main:                Main.hs
+    source-dirs:         examples/form
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-markdown:
+    main:                Main.hs
+    source-dirs:         examples/markdown
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-regions:
+    main:                Main.hs
+    source-dirs:         examples/regions
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-animation:
+    main:                Main.hs
+    source-dirs:         examples/animation
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-todo:
+    main:                Main.hs
+    source-dirs:         examples/todo
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-filebrowser:
+    main:                Main.hs
+    source-dirs:         examples/filebrowser
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+      - directory
+      - filepath
+  
+  example-stopwatch:
+    main:                Main.hs
+    source-dirs:         examples/stopwatch
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-tabs:
+    main:                Main.hs
+    source-dirs:         examples/tabs
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-split-editors:
+    main:                Main.hs
+    source-dirs:         examples/split-editors
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-timer:
+    main:                Main.hs
+    source-dirs:         examples/timer
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-help:
+    main:                Main.hs
+    source-dirs:         examples/help
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-altscreen:
+    main:                Main.hs
+    source-dirs:         examples/altscreen
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-mouse:
+    main:                Main.hs
+    source-dirs:         examples/mouse
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-http:
+    main:                Main.hs
+    source-dirs:         examples/http
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+      - http-client
+      - http-client-tls
+      - http-types
+  
+  example-exec:
+    main:                Main.hs
+    source-dirs:         examples/exec
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-package-manager:
+    main:                Main.hs
+    source-dirs:         examples/package-manager
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+      - random
+  
+  example-realtime:
+    main:                Main.hs
+    source-dirs:         examples/realtime
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+      - random
+  
+  example-result:
+    main:                Main.hs
+    source-dirs:         examples/result
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-chat:
+    main:                Main.hs
+    source-dirs:         examples/chat
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-sequence:
+    main:                Main.hs
+    source-dirs:         examples/sequence
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-composable-views:
+    main:                Main.hs
+    source-dirs:         examples/composable-views
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-pipe:
+    main:                Main.hs
+    source-dirs:         examples/pipe
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+  
+  example-suspend:
+    main:                Main.hs
+    source-dirs:         examples/suspend
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+
+tests:
+  fizz-test:
+    main:                Spec.hs
+    source-dirs:         test
+    other-modules:       []
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
+      - hedgehog
+      - tasty
+      - tasty-hedgehog
+      - tasty-hunit
+  
+  fizz-integration:
+    main:                Integration.hs
+    source-dirs:         test
+    other-modules:       []
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+    dependencies:
+      - fizz
       - hedgehog
       - tasty
       - tasty-hedgehog
       - tasty-hunit
 
 benchmarks:
-  hex-bench:
+  fizz-bench:
     main:                Main.hs
     source-dirs:         bench
     ghc-options:
@@ -126,5 +503,5 @@ benchmarks:
       - -rtsopts
       - -with-rtsopts=-N
     dependencies:
-      - hex
+      - fizz
       - tasty-bench

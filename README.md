@@ -1,26 +1,26 @@
-# Hex 🔮
+# Fizz 🫧
 
 A faithful Haskell port of the [Charmbracelet](https://charm.sh) terminal UI ecosystem.
 
 ## Overview
 
-Hex brings the ergonomics of the Charmbracelet Go libraries to Haskell, providing a comprehensive toolkit for building rich terminal user interfaces.
+Fizz brings the ergonomics of the Charmbracelet Go libraries to Haskell, providing a comprehensive toolkit for building rich terminal user interfaces.
 
-| Go Library | Hex Module | Description |
+| Go Library | Fizz Module | Description |
 |------------|------------|-------------|
-| [bubbletea](https://github.com/charmbracelet/bubbletea) | `Hex.Tea` | Elm Architecture TUI framework |
-| [bubbles](https://github.com/charmbracelet/bubbles) | `Hex.Bubbles.*` | Reusable TUI components |
-| [lipgloss](https://github.com/charmbracelet/lipgloss) | `Hex.Style` | Terminal styling DSL |
-| [harmonica](https://github.com/charmbracelet/harmonica) | `Hex.Anim` | Animation primitives |
-| [huh](https://github.com/charmbracelet/huh) | `Hex.Form` | Interactive forms |
-| [glamour](https://github.com/charmbracelet/glamour) | `Hex.Markdown` | Markdown rendering |
+| [bubbletea](https://github.com/charmbracelet/bubbletea) | `Fizz.Tea` | Elm Architecture TUI framework |
+| [bubbles](https://github.com/charmbracelet/bubbles) | `Fizz.Bubbles.*` | Reusable TUI components |
+| [lipgloss](https://github.com/charmbracelet/lipgloss) | `Fizz.Style` | Terminal styling DSL |
+| [harmonica](https://github.com/charmbracelet/harmonica) | `Fizz.Anim` | Animation primitives |
+| [huh](https://github.com/charmbracelet/huh) | `Fizz.Form` | Interactive forms |
+| [glamour](https://github.com/charmbracelet/glamour) | `Fizz.Markdown` | Markdown rendering |
 
 ## Installation
 
 ```yaml
 # In your package.yaml
 dependencies:
-  - hex
+  - fizz
 ```
 
 ## Quick Start
@@ -28,8 +28,8 @@ dependencies:
 ```haskell
 {-# LANGUAGE OverloadedStrings #-}
 
-import Hex.Tea
-import Hex.Style
+import Fizz.Tea
+import Fizz.Style
 
 -- Define your model
 data Model = Model { count :: Int }
@@ -73,7 +73,7 @@ main = do
 ## Module Structure
 
 ```
-Hex
+Fizz
 ├── Sequence      -- ANSI escape sequence building
 ├── Terminal      -- Terminal detection and control
 ├── Input         -- Keyboard/mouse event parsing
